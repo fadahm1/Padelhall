@@ -1,4 +1,4 @@
-Examination – Databaser (BED26): Case C – Padelhallen Smashen
+Examination – Databaser: Case C – Padelhallen
 
 Det här projektet är en relationsdatabas i SQL Server för **Padelhallen Smashen i Partille**. Målet med databasen är att ersätta sms-bokningar och delade kalendrar med ett säkert system som stoppar dubbelbokningar och håller ordning på medlemmar, banor, bokningar och gruppträningar.
 
