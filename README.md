@@ -16,68 +16,7 @@ Det här projektet är en relationsdatabas i SQL Server för **Padelhallen Smash
 
 ## 2. Slutligt ER-diagram
 
-erDiagram
-    Medlemsniva {
-        INT NivaID PK "IDENTITY, NOT NULL"
-        VARCHAR(20) Namn UK "NOT NULL"
-        DECIMAL(10_2) Manadsavgift "NOT NULL"
-        INT MaxBokningsdagarIForvag "NOT NULL"
-    }
-    Medlem {
-        INT MedlemID PK "IDENTITY, NOT NULL"
-        VARCHAR(50) Fornamn "NOT NULL"
-        VARCHAR(50) Efternamn "NOT NULL"
-        VARCHAR(100) Epost UK "NOT NULL"
-        VARCHAR(20) Telefon "NOT NULL"
-        DATE Fodelsedatum "NOT NULL"
-        INT NivaID FK "NOT NULL"
-    }
-    Bana {
-        INT BanaID PK "IDENTITY, NOT NULL"
-        INT Bannummer UK "NOT NULL"
-        VARCHAR(20) Miljo "NOT NULL"
-        BIT ArSingelbana "NOT NULL"
-    }
-    Bokning {
-        INT BokningID PK "IDENTITY, NOT NULL"
-        INT BanaID FK "NOT NULL"
-        INT BokadAvMedlemID FK "NOT NULL"
-        DATETIME2 Starttid "NOT NULL"
-        INT LangdMinuter "CHECK 60/90, NOT NULL"
-        DATETIME2 AvbokadTidpunkt "NULL"
-    }
-    BokningMedspelare {
-        INT BokningID PK,FK "NOT NULL"
-        INT MedlemID PK,FK "NOT NULL"
-    }
-    Tranare {
-        INT TranareID PK "IDENTITY, NOT NULL"
-        VARCHAR(50) Fornamn "NOT NULL"
-        VARCHAR(50) Efternamn "NOT NULL"
-        VARCHAR(50) Licensniva "NOT NULL"
-    }
-    Grupptraning {
-        INT GrupptraningID PK "IDENTITY, NOT NULL"
-        INT TranareID FK "NOT NULL"
-        INT BanaID FK "NOT NULL"
-        DATETIME2 Starttid "NOT NULL"
-        INT LangdMinuter "NOT NULL"
-        INT MaxDeltagare "NOT NULL"
-    }
-    GrupptraningAnmalan {
-        INT GrupptraningID PK,FK "NOT NULL"
-        INT MedlemID PK,FK "NOT NULL"
-        DATETIME2 Anmalningstidpunkt "NOT NULL"
-    }
-    Medlemsniva ||--o{ Medlem : "har"
-    Medlem ||--o{ Bokning : "bokar"
-    Bana ||--o{ Bokning : "bokas_for"
-    Bokning ||--o{ BokningMedspelare : "har_medspelare"
-    Medlem ||--o{ BokningMedspelare : "deltar_som_medspelare"
-    Tranare ||--o{ Grupptraning : "leder"
-    Bana ||--o{ Grupptraning : "anvands_vid"
-    Grupptraning ||--o{ GrupptraningAnmalan : "har_anmalan"
-    Medlem ||--o{ GrupptraningAnmalan : "anmaler_sig_till"
+
 
 ### Kort om tabellerna
 * **`Medlemsniva`** – Sparar nivåerna (*Bas*, *Plus*, *Premium*), pris per månad och hur många dagar i förväg man får boka.
